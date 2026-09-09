@@ -236,19 +236,6 @@ export const team: TeamMember[] = [
     "description": "Alexandra Sklokin, Website Designer at FoxWing Productions, with a background in computer science, mathematics and machine learning."
   },
   {
-    "slug": "al-raffay-mirza",
-    "name": "Al-Raffay Mirza",
-    "role": "Head Producer",
-    "tags": [
-      "Production"
-    ],
-    "photo": "/images/team/fullsize/al-raffay-mirza.jpg",
-    "socials": [],
-    "prose": [],
-    "title": "Al-Raffay Mirza | FoxWing Productions",
-    "description": "Al-Raffay Mirza, Head Producer at FoxWing Productions."
-  },
-  {
     "slug": "mustafa-el-sayed",
     "name": "Mustafa El Sayed",
     "role": "Producer",
@@ -280,4 +267,4 @@ export const memberBySlug = (slug: string): TeamMember | undefined =>
   team.find((m) => m.slug === slug);
 
 /** The talent grid on the home page. */
-export const featuredTeam = ['rosa-riad', 'al-raffay-mirza', 'mustafa-el-sayed', 'zaid-habayeb'];
+export const featuredTeam = ['rosa-riad', 'mustafa-el-sayed', 'zaid-habayeb'];
