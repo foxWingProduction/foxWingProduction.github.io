@@ -7,12 +7,12 @@ const clips=Ke.hero;
 function size(){const w=Math.max(stage.clientWidth,stage.clientHeight*16/9);frame.style.width=w+"px";frame.style.height=w*9/16+"px"}
 size();const resize=new ResizeObserver(size);resize.observe(stage);
 function schedule(delay){clearTimeout(timer);timer=setTimeout(next,delay)}
-function next(){if(disposed||!ready)return;index=(index+1)%clips.length;root.classList.remove("video-ready");schedule(16000);player.mute();player.loadVideoById(clips[index])}
+function next(){if(disposed||!ready)return;index=(index+1)%clips.length;root.classList.remove("video-ready");schedule(31000);player.mute();player.loadVideoById(clips[index])}
 function init(){if(disposed||player||!window.YT?.Player)return;
 const first=clips[0];frame.src="https://www.youtube-nocookie.com/embed/"+first.videoId+"?enablejsapi=1&origin="+encodeURIComponent(location.origin)+"&autoplay=1&mute=1&playsinline=1&controls=0&disablekb=1&rel=0&start="+first.startSeconds;
 player=new window.YT.Player(frame,{events:{
-onReady(ev){if(disposed)return;ready=true;ev.target.mute();ev.target.playVideo();schedule(15000)},
-onStateChange(ev){if(disposed)return;if(ev.data===1){root.classList.add("video-ready");onPlaying();schedule(15000)}else if(ev.data===0)next()},
+onReady(ev){if(disposed)return;ready=true;ev.target.mute();ev.target.playVideo();schedule(30000)},
+onStateChange(ev){if(disposed)return;if(ev.data===1){root.classList.add("video-ready");onPlaying();schedule(30000)}else if(ev.data===0)next()},
 onError(){if(!disposed){ready=true;schedule(500)}}
 }})}
 const previous=window.onYouTubeIframeAPIReady;
